@@ -1,9 +1,5 @@
 class Book < ApplicationRecord
-    has_many :reservations
+  has_many :reservations
 
-    # the book is available if there are no reservations for it
-    def available?
-        reservations.empty?
-    end
-
+  enum :status, { available: 0, reserved: 1 }, default: :available
 end

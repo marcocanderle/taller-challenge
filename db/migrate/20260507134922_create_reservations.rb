@@ -1,4 +1,4 @@
-class CreateReservations < ActiveRecord::Migration[7.2]
+class CreateReservations < ActiveRecord::Migration[8.0]
   def change
     create_table :reservations do |t|
       t.references :book, null: false, foreign_key: true
@@ -6,6 +6,7 @@ class CreateReservations < ActiveRecord::Migration[7.2]
       t.date :reservation_date, null: false
       t.date :return_date, null: false
 
+      t.index [:book_id, :user_id], unique: true
 
       t.timestamps
     end

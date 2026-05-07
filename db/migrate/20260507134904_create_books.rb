@@ -1,4 +1,4 @@
-class CreateBooks < ActiveRecord::Migration[7.2]
+class CreateBooks < ActiveRecord::Migration[8.0]
   def change
     create_table :books do |t|
 
@@ -11,6 +11,7 @@ class CreateBooks < ActiveRecord::Migration[7.2]
       t.string :language, null: false
       t.string :description, null: false
       t.string :image_url, null: false
+      t.integer :status, null: false, default: 0
       
       t.timestamps
     end
